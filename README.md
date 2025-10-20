@@ -1,70 +1,75 @@
-# Getting Started with Create React App
+# CustomerLabs React Test — Segment Saving App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This project replicates the **CustomerLabs React Test** assignment.  
+It contains a simple React application with a popup UI to **create and save user segments**, and an **Express proxy server** to forward the data to [Webhook.site](https://webhook.site).
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🚀 Features
 
-### `npm start`
+- “Save Segment” button opens a modal popup.
+- Popup contains:
+  - Segment name input field
+  - Dropdown to add schemas
+  - "+ Add new schema" link
+  - Color-coded user/group schema indicators
+- Added schemas appear in a blue box.
+- You can add/remove multiple schemas.
+- Clicking **Save the Segment** sends formatted JSON data to Webhook.site through a local Express proxy (to avoid CORS issues).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🧩 Folder Structure
 
-### `npm test`
+project-root/
+├── client/ # React frontend
+│ ├── public/
+│ │ └── index.html
+│ ├── src/
+│ │ ├── App.js
+│ │ ├── components/
+│ │ │ ├── SegmentPopup.js
+│ │ │ └── SchemaDropdown.js
+│ │ ├── SegmentPopup.css
+│ │ ├── App.css
+│ │ └── index.js
+│ ├── package.json
+│ └── node_modules/
+│
+└── backend/ # Express backend proxy
+├── server.js
+├── package.json
+└── node_modules/
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+🖥️ How to Run Locally
+Step 1: Clone or download the project
+git clone https://github.com/your-username/customerlabs-react-test.git
+cd customerlabs-react-test
 
-### `npm run build`
+Step 2: Install dependencies
+For backend
+cd backend
+npm install
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+For frontend
+cd ../client
+npm install
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Step 3: Run the servers
+Option 1 — Run separately
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Open two terminals:
 
-### `npm run eject`
+Terminal 1 — Express server
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+cd backend
+npm start
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Server runs at 👉 http://localhost:5000
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Terminal 2 — React app
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+cd client
+npm start
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+App runs at 👉 http://localhost:3000
